@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La RAM - Red Asperger Mundial | Coming Soon</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Adding a cursive font to match the 'Red Asperger Mundial' script -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700;800&family=Dancing+Script:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <!-- Updated Background Globes structure in CSS handles the visuals, just need matching divs -->
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+        <div class="globe globe-3"></div>
+        <div class="globe globe-4"></div>
+        <div class="globe globe-5"></div>
+    </div>
+
+    <nav class="glass-nav">
+        <div class="logo-container">
+            <!-- Logos will be placed here -->
+            <img src="logo-hiper.png" alt="Logo Hiper" class="nav-logo">
+        </div>
+        <div class="lang-switch">
+            <button class="lang-btn active" data-lang="es">ES</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+    </nav>
+
+    <main class="hero-section">
+        <div class="content-wrapper">
+            <div class="hero-content">
+                <span class="pill-badge" data-i18n="status">Próximamente / Coming Soon</span>
+                <h1 class="main-title">
+                    La RAM
+                </h1>
+                <h2 class="subtitle-text" data-i18n="subtitle">
+                    Red Asperger Mundial
+                </h2>
+
+                <p class="hero-description" data-i18n="description">
+                    Una conexión global para mentes neurodivergentes. Estamos construyendo el futuro de la colaboración
+                    y el apoyo mutuo.
+                </p>
+
+                <div class="countdown-container glass-card">
+                    <div class="time-box">
+                        <span class="number" id="days">00</span>
+                        <span class="label" data-i18n="days">Días</span>
+                    </div>
+                    <div class="time-box">
+                        <span class="number" id="hours">00</span>
+                        <span class="label" data-i18n="hours">Horas</span>
+                    </div>
+                    <div class="time-box">
+                        <span class="number" id="minutes">00</span>
+                        <span class="label" data-i18n="minutes">Minutos</span>
+                    </div>
+                    <div class="time-box">
+                        <span class="number" id="seconds">00</span>
+                        <span class="label" data-i18n="seconds">Segundos</span>
+                    </div>
+                </div>
+
+                <div class="cta-group">
+                    <button class="primary-btn">
+                        <span data-i18n="notify">Notificarme</span>
+                        <i data-lucide="bell"></i>
+                    </button>
+                    <button class="secondary-btn">
+                        <span data-i18n="learnMore">Saber Más</span>
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="founders-section">
+        <h2 class="section-title" data-i18n="foundersTitle">Miembros Fundadores</h2>
+        <p class="map-subtitle" data-i18n="mapSubtitle">Conectando mentes neurodivergentes alrededor del mundo</p>
+
+        <div class="world-map-container">
+            <!-- SVG World Map -->
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Equirectangular-projection.jpg"
+                alt="World Map" class="world-map-bg" style="display:none;">
+
+            <svg class="world-map-svg" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+                <!-- Simplified World Map Paths -->
+                <!-- North America -->
+                <path
+                    d="M 150 80 L 180 70 L 220 75 L 260 90 L 270 110 L 280 140 L 270 160 L 250 180 L 230 190 L 210 195 L 190 200 L 170 210 L 160 230 L 150 240 L 140 230 L 120 200 L 100 180 L 90 150 L 80 120 L 100 90 Z"
+                    class="continent" />
+                <!-- Central America -->
+                <path d="M 190 200 L 210 195 L 220 210 L 225 225 L 220 240 L 210 250 L 200 245 L 195 230 L 190 215 Z"
+                    class="continent" />
+                <!-- South America -->
+                <path
+                    d="M 250 250 L 270 245 L 290 260 L 310 290 L 320 320 L 315 350 L 300 380 L 280 400 L 260 410 L 245 400 L 235 380 L 230 350 L 225 320 L 230 290 L 240 265 Z"
+                    class="continent" />
+                <!-- Europe -->
+                <path
+                    d="M 460 70 L 480 65 L 510 70 L 530 80 L 540 95 L 535 110 L 520 120 L 510 130 L 500 140 L 485 145 L 470 140 L 455 130 L 445 115 L 440 100 L 445 85 Z"
+                    class="continent" />
+                <!-- Africa -->
+                <path
+                    d="M 470 165 L 500 160 L 530 170 L 545 195 L 550 230 L 545 270 L 535 300 L 520 330 L 505 345 L 490 340 L 475 320 L 465 290 L 460 260 L 455 230 L 458 195 Z"
+                    class="continent" />
+                <!-- Asia -->
+                <path
+                    d="M 560 50 L 600 45 L 650 50 L 700 60 L 750 70 L 800 85 L 830 100 L 840 130 L 820 155 L 790 170 L 750 175 L 710 180 L 670 175 L 640 165 L 610 150 L 580 135 L 560 115 L 550 90 Z"
+                    class="continent" />
+                <!-- Australia -->
+                <path
+                    d="M 780 300 L 815 295 L 845 305 L 860 325 L 855 345 L 835 360 L 810 365 L 790 355 L 775 335 L 770 315 Z"
+                    class="continent" />
+
+                <!-- Connection Lines (animated dashed lines between founders) -->
+                <line x1="243" y1="255" x2="478" y2="120" class="connection-line" />
+                <line x1="478" y1="120" x2="285" y2="345" class="connection-line" />
+                <line x1="285" y1="345" x2="243" y2="255" class="connection-line" />
+            </svg>
+
+            <!-- Marker: Confederación Asperger España -->
+            <div class="map-marker" style="left: 47.8%; top: 24%;" data-founder="spain">
+                <div class="marker-pulse"></div>
+                <div class="marker-dot"></div>
+                <div class="marker-card glass-card">
+                    <img src="2.png" alt="Confederación Asperger España" class="marker-logo">
+                    <h4>Confederación Asperger España</h4>
+                    <p class="marker-location">🇪🇸 España</p>
+                    <p class="marker-tagline" data-i18n="founderRole1">La Experiencia</p>
+                </div>
+            </div>
+
+            <!-- Marker: Asperger para Asperger -->
+            <div class="map-marker" style="left: 24.3%; top: 51%;" data-founder="colombia">
+                <div class="marker-pulse"></div>
+                <div class="marker-dot"></div>
+                <div class="marker-card glass-card">
+                    <img src="4.png" alt="Asperger para Asperger" class="marker-logo">
+                    <h4>Asperger para Asperger</h4>
+                    <p class="marker-location">🇨🇴 De Colombia al Mundo</p>
+                    <p class="marker-tagline" data-i18n="founderRole3">El Innovador</p>
+                </div>
+            </div>
+
+            <!-- Marker: Liga Asperger 7 -->
+            <div class="map-marker" style="left: 28.5%; top: 69%;" data-founder="argentina">
+                <div class="marker-pulse"></div>
+                <div class="marker-dot"></div>
+                <div class="marker-card glass-card">
+                    <img src="3.png" alt="Liga Asperger 7" class="marker-logo">
+                    <h4>Liga Asperger 7</h4>
+                    <p class="marker-location">🇦🇷 Argentina</p>
+                    <p class="marker-tagline" data-i18n="founderRole2">El Visionario</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Fallback Cards (visible only on small screens) -->
+        <div class="founders-mobile">
+            <div class="founder-mobile-card glass-card">
+                <img src="2.png" alt="Confederación Asperger España" class="mobile-logo">
+                <div>
+                    <h4>Confederación Asperger España</h4>
+                    <p>🇪🇸 España · <span data-i18n="founderRole1">La Experiencia</span></p>
+                </div>
+            </div>
+            <div class="founder-mobile-card glass-card">
+                <img src="4.png" alt="Asperger para Asperger" class="mobile-logo">
+                <div>
+                    <h4>Asperger para Asperger</h4>
+                    <p>🇨🇴 De Colombia al Mundo · <span data-i18n="founderRole3">El Innovador</span></p>
+                </div>
+            </div>
+            <div class="founder-mobile-card glass-card">
+                <img src="3.png" alt="Liga Asperger 7" class="mobile-logo">
+                <div>
+                    <h4>Liga Asperger 7</h4>
+                    <p>🇦🇷 Argentina · <span data-i18n="founderRole2">El Visionario</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="glass-footer">
+        <p>&copy; 2026 La RAM. <span data-i18n="rights">Todos los derechos reservados.</span></p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

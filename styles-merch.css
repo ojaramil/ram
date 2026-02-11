@@ -1,0 +1,1175 @@
+:root {
+    --bg-light: #f4f4f8;
+    /* Light background for cleaner merch look */
+    --text-primary: #1a1a1a;
+    --text-secondary: #555555;
+
+    /* Merch Logo Derived Colors */
+    --merch-green: #2eff50;
+    --merch-red: #ea002a;
+    --merch-yellow: #fff200;
+    --merch-blue: #0051ff;
+    --merch-stroke: #1a1a1a;
+    /* Dark stroke from logo wireframe */
+
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Outfit', sans-serif;
+
+    --card-bg: #ffffff;
+    --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Nav */
+.nav-merch {
+    display: flex;
+    justify-content: center;
+    /* Center the logo */
+    align-items: center;
+    padding: 1rem 3rem;
+    background: #ffffff;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-logo {
+    height: 120px;
+    /* Bigger logo */
+    width: auto;
+    object-fit: contain;
+}
+
+.lang-switch {
+    position: absolute;
+    /* Absolute right to allow true centering of logo */
+    right: 3rem;
+    display: flex;
+    gap: 0.5rem;
+    background: #f0f0f5;
+    padding: 4px;
+    border-radius: 30px;
+}
+
+.lang-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.lang-btn.active {
+    background: #fff;
+    color: var(--text-primary);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Hero */
+.hero-section {
+    padding: 6rem 2rem;
+    text-align: center;
+    background: radial-gradient(circle at center, #ffffff 0%, var(--bg-light) 100%);
+}
+
+.content-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.pill-badge {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    background: #fff;
+    color: var(--merch-red);
+    border: 2px solid var(--merch-red);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 4px 4px 0 rgba(234, 0, 42, 0.2);
+}
+
+.main-title {
+    font-family: var(--font-heading);
+    font-size: 6rem;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    font-weight: 800;
+    color: var(--merch-green);
+    text-transform: uppercase;
+    /* Blocky 3D effect matching logo */
+    text-shadow:
+        1px 1px 0 var(--merch-red),
+        2px 2px 0 var(--merch-red),
+        3px 3px 0 var(--merch-red),
+        4px 4px 0 var(--merch-red),
+        5px 5px 0 var(--merch-red),
+        6px 6px 0 var(--merch-red);
+    letter-spacing: -2px;
+}
+
+.subtitle-text {
+    font-family: 'Dancing Script', cursive;
+    /* Fallback generic if unavailable */
+    font-family: var(--font-heading);
+    /* Using available font */
+    font-size: 2.5rem;
+    color: var(--text-primary);
+    font-weight: 400;
+    margin-bottom: 2rem;
+}
+
+.hero-description {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    max-width: 650px;
+    margin: 0 auto 3rem;
+    line-height: 1.6;
+}
+
+/* Countdown - Retro Card Style */
+/* ═══ SOLUTIONS PILLARS GRID (Replaces Countdown) ═══ */
+.solutions-grid {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin: 3rem auto;
+    flex-wrap: wrap;
+    max-width: 1100px;
+}
+
+.solution-card {
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    flex: 1;
+    min-width: 250px;
+    text-align: left;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    position: relative;
+    overflow: hidden;
+}
+
+.solution-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border-color: rgba(0, 0, 0, 0.2);
+}
+
+.sol-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+    background: #f5f5f7;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.solution-card:hover .sol-icon {
+    background: var(--text-primary);
+    color: #fff;
+}
+
+.solution-card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.solution-card p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+    flex-grow: 1;
+}
+
+.sol-link {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--merch-red);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+}
+
+.solution-card:hover .sol-link {
+    gap: 0.8rem;
+    /* Arrow animation */
+}
+
+/* Featured Card (Your Tech Pillar) */
+.solution-card.featured-sol {
+    border: 2px solid #00ffbd;
+    background: linear-gradient(135deg, #fff 0%, #f0fffa 100%);
+}
+
+.solution-card.featured-sol .sol-link {
+    color: #00aa7e;
+}
+
+/* ═══ OLD COUNTDOWN STYLES REMOVED/HIDDEN ═══ */
+.countdown-container {
+    display: none;
+    /* Safely hide old countdown */
+}
+
+.cta-group {
+    display: none;
+    /* Hide old generic buttons, new cards have links */
+}
+
+/* Join Network CTA */
+.join-cta {
+    text-align: center;
+    margin: 3rem 0;
+}
+
+.join-cta p {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.join-cta .secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 2rem;
+    border: 2px solid var(--text-primary);
+    /* Ensure border is visible */
+    border-radius: 50px;
+    background: transparent;
+    color: var(--text-primary);
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.join-cta .secondary-btn:hover {
+    background: var(--text-primary);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Founders / World Map Section */
+.founders-section {
+    padding: 5rem 2rem;
+    background: #fff;
+    border-top: 2px solid #eaeaea;
+}
+
+.section-title {
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.map-subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-bottom: 3rem;
+    font-weight: 400;
+}
+
+/* World Map Container - Light Theme */
+.world-map-container {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    aspect-ratio: 2 / 1;
+    border-radius: 20px;
+    overflow: visible;
+    background: var(--bg-light);
+    border: 2px solid #e0e0e8;
+    box-shadow: 8px 8px 0 #e0e0e8;
+}
+
+/* SVG Map Overlay */
+.world-map-svg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+}
+
+/* Realistic Map Image */
+.world-map-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    border-radius: 18px;
+    opacity: 0.85;
+}
+
+.continent {
+    fill: rgba(0, 0, 0, 0.04);
+    stroke: rgba(0, 0, 0, 0.15);
+    stroke-width: 1.5;
+    transition: fill 0.4s ease;
+}
+
+.continent:hover {
+    fill: rgba(0, 0, 0, 0.08);
+}
+
+/* ═══ NETWORK LINES: World cities → Hubs ═══ */
+.net-line {
+    stroke: #eeeeee;
+    stroke-width: 1.5;
+    stroke-opacity: 0.6;
+    stroke-dasharray: 4 4;
+    animation: dashFlow 15s linear infinite;
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3));
+}
+
+.net-line.long {
+    stroke: #eeeeee;
+    stroke-width: 1.2;
+    stroke-dasharray: 6 6;
+    stroke-opacity: 0.5;
+}
+
+@keyframes dashFlow {
+    to {
+        stroke-dashoffset: -200;
+    }
+}
+
+/* ═══ HUB-TO-HUB CONNECTIONS (thick, prominent) ═══ */
+.hub-line {
+    stroke: var(--merch-red);
+    stroke-width: 2.5;
+    stroke-dasharray: 8 6;
+    stroke-opacity: 0.8;
+    animation: dashFlow 20s linear infinite;
+    filter: drop-shadow(0 0 2px rgba(255, 62, 62, 0.4));
+}
+
+/* ═══ WORLD CITY DOTS ═══ */
+.city-dot {
+    fill: rgba(0, 0, 0, 0.2);
+    transition: fill 0.3s ease;
+}
+
+.city-dot:hover {
+    fill: rgba(0, 0, 0, 0.5);
+}
+
+/* ═══ MEXICO HUB DOT ═══ */
+.hub-dot {
+    fill: var(--merch-red);
+    stroke: #fff;
+    stroke-width: 2;
+}
+
+.hub-pulse {
+    fill: none;
+    stroke: var(--merch-red);
+    stroke-width: 1.5;
+    animation: svgPulse 2.5s ease-out infinite;
+}
+
+@keyframes svgPulse {
+    0% {
+        r: 7;
+        opacity: 0.7;
+    }
+
+    100% {
+        r: 25;
+        opacity: 0;
+    }
+}
+
+/* ═══ MAP MARKERS ═══ */
+.map-marker {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    cursor: pointer;
+}
+
+.marker-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--merch-red);
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 3;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.map-marker:hover .marker-dot {
+    transform: scale(1.4);
+    box-shadow: 0 4px 15px rgba(234, 0, 42, 0.4);
+}
+
+/* ═══ FOUNDER HIGHLIGHT (bigger, double pulse) ═══ */
+.founder-highlight .marker-dot {
+    width: 22px;
+    height: 22px;
+    border-width: 3px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25), 0 0 0 4px rgba(234, 0, 42, 0.15);
+}
+
+.founder-highlight .marker-pulse {
+    border-width: 2.5px;
+}
+
+/* Pulse Animation */
+.marker-pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--merch-red);
+    animation: pulse 2.5s ease-out infinite;
+    z-index: 2;
+}
+
+@keyframes pulse {
+    0% {
+        width: 22px;
+        height: 22px;
+        opacity: 0.8;
+    }
+
+    100% {
+        width: 70px;
+        height: 70px;
+        opacity: 0;
+    }
+}
+
+/* ═══ MARKER CARDS ═══ */
+.marker-card {
+    position: absolute;
+    bottom: calc(100% + 20px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.8) translateY(10px);
+    width: 260px;
+    padding: 1.2rem;
+    border-radius: 16px;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+    z-index: 20;
+    background: #ffffff;
+    border: 2px solid var(--text-primary);
+    box-shadow: 6px 6px 0 var(--text-primary);
+}
+
+.marker-card::after {
+    content: '';
+    position: absolute;
+    bottom: -9px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 14px;
+    height: 14px;
+    background: #ffffff;
+    border-right: 2px solid var(--text-primary);
+    border-bottom: 2px solid var(--text-primary);
+}
+
+.map-marker:hover .marker-card {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) scale(1) translateY(0);
+    pointer-events: auto;
+}
+
+/* Hub Label (Mexico - simpler card) */
+.hub-label .marker-card {
+    width: 160px;
+    padding: 0.8rem;
+}
+
+.marker-logo {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 0.75rem;
+    display: block;
+    border: 3px solid #f0f0f5;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.marker-card h4 {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+    font-weight: 700;
+}
+
+.marker-location {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.4rem;
+}
+
+.marker-tagline {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--merch-blue);
+}
+
+/* ═══ FOUNDER COLOR CODING ═══ */
+.map-marker[data-founder="spain"] .marker-pulse {
+    animation-delay: 0s;
+    border-color: var(--merch-yellow);
+}
+
+.map-marker[data-founder="spain"] .marker-dot {
+    background: var(--merch-yellow);
+    border-color: #fff;
+    box-shadow: 0 3px 12px rgba(255, 242, 0, 0.5), 0 0 0 4px rgba(255, 242, 0, 0.15);
+}
+
+.map-marker[data-founder="colombia"] .marker-pulse {
+    animation-delay: 0.8s;
+    border-color: var(--merch-green);
+}
+
+.map-marker[data-founder="colombia"] .marker-dot {
+    background: var(--merch-green);
+    border-color: #fff;
+    box-shadow: 0 3px 12px rgba(46, 255, 80, 0.5), 0 0 0 4px rgba(46, 255, 80, 0.15);
+}
+
+.map-marker[data-founder="argentina"] .marker-pulse {
+    animation-delay: 1.6s;
+    border-color: var(--merch-blue);
+}
+
+.map-marker[data-founder="argentina"] .marker-dot {
+    background: var(--merch-blue);
+    border-color: #fff;
+    box-shadow: 0 3px 12px rgba(0, 81, 255, 0.5), 0 0 0 4px rgba(0, 81, 255, 0.15);
+}
+
+/* Mobile flag emoji placeholder */
+.mobile-flag {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+/* Mobile Fallback Cards */
+.founders-mobile {
+    display: none;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.founder-mobile-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    border-radius: 14px;
+    background: var(--bg-light);
+    border: 2px solid #e0e0e8;
+    transition: transform 0.3s ease;
+}
+
+.founder-mobile-card:hover {
+    transform: translateY(-3px);
+}
+
+.mobile-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+}
+
+.founder-mobile-card h4 {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    margin-bottom: 0.15rem;
+}
+
+.founder-mobile-card p {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* Footer */
+.footer-merch {
+    text-align: center;
+    padding: 3rem;
+    background: var(--text-primary);
+    color: #fff;
+}
+
+/* ═══ PHILOSOPHY SECTION (La Ecuación) ═══ */
+.philosophy-section {
+    padding: 5rem 2rem;
+    background: linear-gradient(180deg, #fff 0%, #f4f6f8 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background flourish capable of interacting with cards */
+.philosophy-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(0, 0, 0, 0.03) 0%, transparent 60%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.main-title {
+    font-size: 5rem;
+    /* Slightly smaller to fit def */
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 2rem;
+    letter-spacing: -2px;
+}
+
+/* R.A.M. Definition Block */
+.ram-definition {
+    text-align: left;
+    background: rgba(0, 0, 0, 0.03);
+    border-left: 4px solid var(--text-primary);
+    padding: 1.5rem 2rem;
+    margin: 0 auto 3rem auto;
+    max-width: 600px;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.def-phonetic {
+    font-family: monospace;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+    opacity: 0.7;
+}
+
+.def-list {
+    list-style: decimal inside;
+    margin: 0;
+    padding: 0;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+.def-list li {
+    margin-bottom: 0.5rem;
+}
+
+.def-list strong {
+    font-weight: 700;
+    color: #000;
+}
+
+.section-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    margin-bottom: 4rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    position: relative;
+    z-index: 2;
+}
+
+.philosophy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto 3rem auto;
+    position: relative;
+    z-index: 2;
+}
+
+.philosophy-card {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 24px;
+    padding: 3rem 2rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Springy effect */
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.philosophy-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+}
+
+/* Specific Card Colors */
+.card-blue {
+    border-top: 4px solid #0056b3;
+}
+
+/* Spain color ref */
+.card-green {
+    border-top: 4px solid #00ffbd;
+}
+
+/* Colombia color ref */
+.card-red {
+    border-top: 4px solid #ff0000;
+}
+
+/* Argentina color ref */
+
+/* Icons */
+.card-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1.5rem auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+.philosophy-card:hover .card-icon {
+    transform: scale(1.1) rotate(5deg);
+    background: var(--text-primary);
+    color: #fff;
+}
+
+/* Card Typography */
+.philosophy-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.philosophy-card .card-desc {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: 2rem;
+}
+
+/* The Reveal Logic */
+.card-reveal {
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 1.5rem;
+    opacity: 0.6;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+.philosophy-card:hover .card-reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.plus {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    line-height: 1;
+}
+
+.card-blue .plus {
+    color: #0056b3;
+}
+
+.card-green .plus {
+    color: #00ffbd;
+}
+
+.card-red .plus {
+    color: #ff0000;
+}
+
+.card-reveal h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    /* Bold result */
+    margin-bottom: 0.2rem;
+    color: var(--text-primary);
+}
+
+.card-reveal p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* The Technology Card (You) gets special treatment */
+.philosophy-card.main-card {
+    background: #fff;
+    border: 2px solid rgba(0, 255, 189, 0.3);
+    /* Green glow border */
+    transform: scale(1.05);
+    z-index: 3;
+}
+
+.philosophy-card.main-card:hover {
+    transform: scale(1.08) translateY(-10px);
+    box-shadow: 0 25px 60px rgba(0, 255, 189, 0.2);
+}
+
+.philosophy-footer {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    opacity: 0.8;
+}
+
+/* Mobile Tweaks for Philosophy Section */
+@media (max-width: 768px) {
+    .philosophy-grid {
+        grid-template-columns: 1fr;
+        /* Stack vertically */
+    }
+
+    .philosophy-card.main-card {
+        transform: scale(1);
+        /* No scale on mobile to save space */
+        order: -1;
+        /* Put technology FIRST on mobile? Or stick to flow? Let's keep flow. */
+        /* Actually, putting tech first might be strategic. Let's try it. */
+        /* order: -1; UNCOMMENT if you want your card first on mobile. */
+    }
+
+    .philosophy-card.main-card:hover {
+        transform: translateY(-5px);
+    }
+}
+
+/* Mobile Responsiveness (Existing Media Query Block) */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 3.5rem;
+        text-shadow:
+            2px 2px 0 var(--merch-red),
+            4px 4px 0 var(--merch-red);
+    }
+
+    .subtitle-text {
+        font-size: 1.8rem;
+    }
+
+    .countdown-container {
+        gap: 1rem;
+        padding: 1.5rem;
+    }
+
+    .time-box {
+        min-width: 80px;
+        padding: 1rem;
+    }
+
+    .number {
+        font-size: 2rem;
+    }
+
+    .cta-group {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Hide map, show mobile cards */
+    .world-map-container {
+        display: none;
+    }
+
+    .founders-mobile {
+        display: flex;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+
+    .map-subtitle {
+        font-size: 0.95rem;
+    }
+}
+
+/* ═══ SIGNAL RADIO PLAYER ═══ */
+.radio-player-wrapper {
+    margin-top: 3rem;
+    display: table;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.radio-glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 20px;
+    padding: 1.2rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.05),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.radio-glass-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.08),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+.radio-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding-right: 1.5rem;
+    border-right: 2px solid rgba(0, 0, 0, 0.05);
+}
+
+.live-dot {
+    width: 12px;
+    height: 12px;
+    background-color: #ff0000;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ff0000;
+    animation: livePulse 1.5s infinite;
+}
+
+.status-text {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ff0000;
+}
+
+.radio-content {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.station-info h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--text-primary);
+}
+
+.station-info p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.play-pause-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--text-primary);
+    border: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.play-pause-btn:hover {
+    transform: scale(1.1);
+    background: var(--merch-red);
+}
+
+.play-pause-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.spectrum-visualizer {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 24px;
+}
+
+.spectrum-visualizer span {
+    width: 3px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    animation: equalizer 1s ease-in-out infinite;
+}
+
+.spectrum-visualizer span:nth-child(1) {
+    height: 40%;
+    animation-delay: 0.1s;
+}
+
+.spectrum-visualizer span:nth-child(2) {
+    height: 70%;
+    animation-delay: 0.3s;
+}
+
+.spectrum-visualizer span:nth-child(3) {
+    height: 100%;
+    animation-delay: 0.0s;
+}
+
+.spectrum-visualizer span:nth-child(4) {
+    height: 60%;
+    animation-delay: 0.4s;
+}
+
+.spectrum-visualizer span:nth-child(5) {
+    height: 30%;
+    animation-delay: 0.2s;
+}
+
+@keyframes livePulse {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(1.2);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes equalizer {
+
+    0%,
+    100% {
+        height: 20%;
+    }
+
+    50% {
+        height: 100%;
+    }
+}
+
+/* Responsive Radio */
+@media (max-width: 768px) {
+    .radio-glass-card {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1.5rem;
+        width: 100%;
+        /* Full width on mobile */
+        max-width: 320px;
+        /* But not too wide */
+        margin: 0 auto;
+    }
+
+    .radio-status {
+        flex-direction: row;
+        border-right: none;
+        padding: 0;
+        border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+        padding-bottom: 0.8rem;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .radio-content {
+        flex-direction: column;
+        text-align: center;
+        width: 100%;
+        gap: 1.5rem;
+    }
+}

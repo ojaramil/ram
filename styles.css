@@ -1,0 +1,731 @@
+:root {
+    --bg-dark: #050508;
+    /* Extremely dark, almost black */
+    --text-primary: #ffffff;
+    --text-secondary: #dcdce6;
+
+    /* Hyperrealistic Logo Colors */
+    --hyper-green: #2eff50;
+    /* Bright Green Face */
+    --hyper-red: #d10000;
+    /* Deep Red Extrusion */
+    --hyper-yellow: #fff200;
+    /* Top of Sphere */
+    --hyper-orange: #ff8c00;
+    /* Upper Right Sphere */
+    --hyper-purple: #ae00ff;
+    /* Bottom Right Sphere */
+    --hyper-blue: #00ccff;
+    /* Left Sphere */
+
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-highlight: rgba(255, 255, 255, 0.2);
+
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Outfit', sans-serif;
+
+    /* Complex Gradient representing the sphere */
+    --gradient-hyper: linear-gradient(135deg,
+            var(--hyper-green),
+            var(--hyper-yellow),
+            var(--hyper-orange),
+            var(--hyper-red),
+            var(--hyper-purple),
+            var(--hyper-blue));
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 
+   Background Animation - Enhanced to match the spectral sphere 
+   Adding more globes with the specific colors from the logo 
+*/
+.background-globes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.globe {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.35;
+    animation: float 25s infinite ease-in-out alternate;
+    mix-blend-mode: screen;
+    /* Vibrant blending */
+}
+
+.globe-1 {
+    width: 600px;
+    height: 600px;
+    background: var(--hyper-blue);
+    top: -100px;
+    left: -100px;
+    animation-delay: 0s;
+}
+
+.globe-2 {
+    width: 500px;
+    height: 500px;
+    background: var(--hyper-purple);
+    bottom: -100px;
+    right: -100px;
+    animation-delay: -5s;
+}
+
+.globe-3 {
+    width: 400px;
+    height: 400px;
+    background: var(--hyper-green);
+    /* Center splash */
+    top: 30%;
+    left: 45%;
+    animation-delay: -10s;
+    opacity: 0.25;
+}
+
+.globe-4 {
+    width: 350px;
+    height: 350px;
+    background: var(--hyper-red);
+    top: 10%;
+    right: 20%;
+    animation-delay: -2s;
+}
+
+.globe-5 {
+    width: 300px;
+    height: 300px;
+    background: var(--hyper-yellow);
+    bottom: 20%;
+    left: 10%;
+    animation-delay: -7s;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(40px, -40px) scale(1.1);
+    }
+
+    100% {
+        transform: translate(-30px, 40px) scale(0.95);
+    }
+}
+
+/* Glassmorphism Utilities - Glossier */
+.glass-nav,
+.glass-card,
+.glass-footer {
+    background: rgba(20, 20, 30, 0.4);
+    /* Slightly darker base for contrast */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+        0 4px 30px rgba(0, 0, 0, 0.2),
+        inset 0 0 20px rgba(255, 255, 255, 0.05);
+    /* Inner gloss */
+}
+
+/* Navbar */
+.glass-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.nav-logo {
+    height: 60px;
+    /* Slightly larger for prominence */
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+    /* Glow */
+    transition: all 0.4s ease;
+}
+
+.nav-logo:hover {
+    transform: scale(1.1) rotate(5deg);
+    filter: drop-shadow(0 0 15px var(--hyper-green));
+}
+
+.lang-switch {
+    display: flex;
+    gap: 0.5rem;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 6px;
+    border-radius: 30px;
+    border: 1px solid var(--glass-border);
+}
+
+.lang-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+}
+
+.lang-btn.active {
+    background: var(--gradient-hyper);
+    color: #fff;
+    /* White text on vivid gradient */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.lang-btn:hover:not(.active) {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Hero Section */
+.hero-section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 4rem;
+    position: relative;
+}
+
+.content-wrapper {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    z-index: 2;
+}
+
+.pill-badge {
+    display: inline-block;
+    padding: 0.6rem 2rem;
+    background: rgba(46, 255, 80, 0.1);
+    /* Green tint */
+    border: 1px solid var(--hyper-green);
+    color: var(--hyper-green);
+    /* Neon Green text */
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 0 15px rgba(46, 255, 80, 0.2);
+}
+
+/* 3D Text Effect for Main Title */
+.main-title {
+    font-family: var(--font-heading);
+    font-size: 6rem;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    font-weight: 800;
+    color: var(--hyper-green);
+    /* Face Color */
+    transform: perspective(500px) rotateX(5deg);
+    text-transform: uppercase;
+    /* Deep 3D Shadow Simulation matching the red extrusion in logo */
+    text-shadow:
+        1px 1px 0 var(--hyper-red),
+        2px 2px 0 var(--hyper-red),
+        3px 3px 0 var(--hyper-red),
+        4px 4px 0 var(--hyper-red),
+        5px 5px 0 var(--hyper-red),
+        6px 6px 0 var(--hyper-red),
+        0 20px 30px rgba(0, 0, 0, 0.5);
+    /* Drop shadow */
+    letter-spacing: -2px;
+}
+
+.subtitle-text {
+    font-family: 'Dancing Script', cursive;
+    /* Fallback if not available, usually available on Google Fonts, need to add import? Or stick to generic cursive */
+    /* Since I can't guarantee 'Dancing Script' without import, I'll stick to 'Space Grotesk' but make it elegant */
+    font-family: var(--font-heading);
+    display: block;
+    font-size: 2.5rem;
+    color: var(--text-primary);
+    font-weight: 300;
+    margin-top: 1rem;
+    text-transform: none;
+    letter-spacing: 0;
+    text-shadow: none;
+    /* Reset shadow for subtitle */
+    background: linear-gradient(to right, #fff, #aaa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 2rem auto 4rem;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+/* Countdown with Hyper Colors */
+.countdown-container {
+    display: inline-flex;
+    gap: 3rem;
+    padding: 2.5rem 4rem;
+    border-radius: 30px;
+    margin-bottom: 4rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+.time-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* Assigning specific colors to each time unit to mimic the spectrum */
+.time-box:nth-child(1) .number {
+    color: var(--hyper-yellow);
+    text-shadow: 0 0 20px var(--hyper-yellow);
+}
+
+.time-box:nth-child(2) .number {
+    color: var(--hyper-orange);
+    text-shadow: 0 0 20px var(--hyper-orange);
+}
+
+.time-box:nth-child(3) .number {
+    color: var(--hyper-red);
+    text-shadow: 0 0 20px var(--hyper-red);
+}
+
+.time-box:nth-child(4) .number {
+    color: var(--hyper-purple);
+    text-shadow: 0 0 20px var(--hyper-purple);
+}
+
+.time-box .number {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.time-box .label {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+/* Buttons */
+.cta-group {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-bottom: 4rem;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 1.2rem 2.5rem;
+    border-radius: 50px;
+    /* Pill shape */
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.primary-btn {
+    background: var(--gradient-hyper);
+    color: #fff;
+    border: none;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.primary-btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 255, 255, 0.4);
+}
+
+.secondary-btn {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+}
+
+.secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--text-primary);
+    transform: translateY(-4px);
+}
+
+/* Founders / World Map Section */
+.founders-section {
+    padding: 6rem 2rem;
+    background: linear-gradient(to top, #000, transparent);
+    position: relative;
+}
+
+.section-title {
+    text-align: center;
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.map-subtitle {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+    margin-bottom: 3rem;
+    font-weight: 300;
+}
+
+/* World Map Container */
+.world-map-container {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    aspect-ratio: 2 / 1;
+    border-radius: 24px;
+    overflow: visible;
+    background: rgba(10, 10, 20, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* SVG Map */
+.world-map-svg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.continent {
+    fill: rgba(255, 255, 255, 0.06);
+    stroke: rgba(255, 255, 255, 0.12);
+    stroke-width: 1;
+    transition: fill 0.4s ease;
+}
+
+.continent:hover {
+    fill: rgba(255, 255, 255, 0.1);
+}
+
+/* Connection Lines between founders */
+.connection-line {
+    stroke: var(--hyper-green);
+    stroke-width: 1;
+    stroke-dasharray: 8 6;
+    stroke-opacity: 0.3;
+    animation: dashFlow 20s linear infinite;
+}
+
+@keyframes dashFlow {
+    to {
+        stroke-dashoffset: -200;
+    }
+}
+
+/* Map Markers */
+.map-marker {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    cursor: pointer;
+}
+
+.marker-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--hyper-green);
+    box-shadow: 0 0 12px var(--hyper-green), 0 0 25px rgba(46, 255, 80, 0.4);
+    position: relative;
+    z-index: 3;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.map-marker:hover .marker-dot {
+    transform: scale(1.5);
+    box-shadow: 0 0 20px var(--hyper-green), 0 0 40px rgba(46, 255, 80, 0.6);
+}
+
+/* Pulse Animation */
+.marker-pulse {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--hyper-green);
+    animation: pulse 2.5s ease-out infinite;
+    z-index: 2;
+}
+
+@keyframes pulse {
+    0% {
+        width: 16px;
+        height: 16px;
+        opacity: 0.8;
+    }
+
+    100% {
+        width: 60px;
+        height: 60px;
+        opacity: 0;
+    }
+}
+
+/* Marker Info Card */
+.marker-card {
+    position: absolute;
+    bottom: calc(100% + 20px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.8) translateY(10px);
+    width: 260px;
+    padding: 1.2rem;
+    border-radius: 16px;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+    z-index: 20;
+}
+
+.marker-card::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 16px;
+    height: 16px;
+    background: rgba(20, 20, 30, 0.4);
+    border-right: 1px solid var(--glass-border);
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.map-marker:hover .marker-card {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) scale(1) translateY(0);
+    pointer-events: auto;
+}
+
+.marker-logo {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 0.75rem;
+    display: block;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.marker-card h4 {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+    font-weight: 700;
+}
+
+.marker-location {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.4rem;
+}
+
+.marker-tagline {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, var(--hyper-blue), var(--hyper-purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Stagger animation delays for each marker */
+.map-marker[data-founder="spain"] .marker-pulse {
+    animation-delay: 0s;
+    border-color: var(--hyper-yellow);
+}
+
+.map-marker[data-founder="spain"] .marker-dot {
+    background: var(--hyper-yellow);
+    box-shadow: 0 0 12px var(--hyper-yellow), 0 0 25px rgba(255, 242, 0, 0.4);
+}
+
+.map-marker[data-founder="colombia"] .marker-pulse {
+    animation-delay: 0.8s;
+    border-color: var(--hyper-green);
+}
+
+.map-marker[data-founder="argentina"] .marker-pulse {
+    animation-delay: 1.6s;
+    border-color: var(--hyper-blue);
+}
+
+.map-marker[data-founder="argentina"] .marker-dot {
+    background: var(--hyper-blue);
+    box-shadow: 0 0 12px var(--hyper-blue), 0 0 25px rgba(0, 204, 255, 0.4);
+}
+
+/* Mobile Fallback Cards */
+.founders-mobile {
+    display: none;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.founder-mobile-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    border-radius: 16px;
+    background: rgba(20, 20, 30, 0.4);
+}
+
+.mobile-logo {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    flex-shrink: 0;
+}
+
+.founder-mobile-card h4 {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    margin-bottom: 0.15rem;
+}
+
+.founder-mobile-card p {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* Footer */
+.glass-footer {
+    text-align: center;
+    padding: 3rem;
+    margin-top: auto;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--glass-border);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 3.5rem;
+        text-shadow:
+            2px 2px 0 var(--hyper-red),
+            4px 4px 0 var(--hyper-red);
+    }
+
+    .subtitle-text {
+        font-size: 1.8rem;
+    }
+
+    .countdown-container {
+        gap: 1.5rem;
+        padding: 2rem;
+    }
+
+    .time-box .number {
+        font-size: 2.5rem;
+    }
+
+    .background-globes {
+        opacity: 0.5;
+    }
+
+    /* Hide map, show mobile cards */
+    .world-map-container {
+        display: none;
+    }
+
+    .founders-mobile {
+        display: flex;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .map-subtitle {
+        font-size: 1rem;
+    }
+}

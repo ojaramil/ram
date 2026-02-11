@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La RAM - Red Asperger Mundial | Coming Soon</title>
+    <link rel="stylesheet" href="styles-merch.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <nav class="nav-merch">
+        <div class="logo-container">
+            <img src="logo-merch.jpeg" alt="La RAM Merch" class="nav-logo">
+        </div>
+        <div class="lang-switch">
+            <button class="lang-btn active" data-lang="es">ES</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+    </nav>
+
+    <main class="hero-section">
+        <div class="content-wrapper">
+            <div class="hero-content">
+                <!-- <span class="pill-badge">Red Operativa / Operational Network</span> -->
+                <!-- Badge removed for cleaner look, title speaks for itself -->
+
+                <h1 class="main-title">R.A.M</h1>
+
+                <!-- Definition Block -->
+                <div class="ram-definition">
+                    <p class="def-phonetic" data-i18n="defPhonetic">/ram/ · <span>sustantivo</span></p>
+                    <ol class="def-list">
+                        <li data-i18n="defItem1"><strong>R</strong>ed <strong>A</strong>sperger
+                            <strong>M</strong>undial.
+                        </li>
+                        <li data-i18n="defItem2">Acceso <strong>rápido, seguro y estructurado</strong> al apoyo crítico
+                            que necesitas.</li>
+                    </ol>
+                </div>
+
+                <p class="hero-description" data-i18n="description">
+                    El ecosistema global donde convergen derechos, comunidad y oportunidades laborales para mentes
+                    neurodivergentes.
+                </p>
+
+                <!-- SOLUTIONS GRID HIDDEN FOR COMING SOON -->
+                <!--
+                <div class="solutions-grid">
+                    ...
+                </div>
+                -->
+
+                <div class="coming-soon-container" style="margin: 4rem 0;">
+                    <h2 class="coming-soon-title" data-i18n="comingSoonTitle"
+                        style="font-size: 4rem; font-weight: 800; color: var(--text-primary); letter-spacing: 5px;">
+                        PRÓXIMAMENTE</h2>
+                </div>
+
+                <!-- Join Network CTA -->
+                <div class="join-cta" style="margin: 2rem 0; text-align: center;">
+                    <p style="font-size: 1.2rem; margin-bottom: 1rem; color: var(--text-primary);"
+                        data-i18n="joinNetwork">¿Quieres unirte a la red?</p>
+                    <a href="mailto:hola@la-ram.org" class="secondary-btn"
+                        style="display: inline-flex; margin: 0 auto;">
+                        <span data-i18n="contactUs">Contáctanos</span>
+                        <i data-lucide="mail"></i>
+                    </a>
+                </div>
+
+                <!-- Signal Radio Player Integration (Kept) -->
+                <!-- Signal Radio Player Integration HIDDEN -->
+                <!--
+                <div class="radio-player-wrapper">
+                    <div class="radio-glass-card">
+                        <div class="radio-status">
+                            <span class="live-dot"></span>
+                            <span class="status-text">EN VIVO / LIVE</span>
+                        </div>
+                        <div class="radio-content">
+                            <div class="station-info">
+                                <h3>Signal Radio</h3>
+                                <p>La Voz de la Neurodivergencia</p>
+                            </div>
+                            <div class="player-controls">
+                                <button class="play-pause-btn" aria-label="Play Radio" onclick="toggleRadio()">
+                                    <i data-lucide="play" class="icon-play"></i>
+                                </button>
+                                <div class="spectrum-visualizer">
+                                    <span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                -->
+            </div>
+        </div>
+    </main>
+
+    <section class="founders-section">
+        <h2 class="section-title" data-i18n="foundersTitle">Miembros Fundadores</h2>
+        <p class="map-subtitle" data-i18n="mapSubtitle">Una red viva donde convergen Talento, Tecnología y Liderazgo</p>
+
+        <div class="world-map-container">
+            <!-- Realistic map background -->
+            <img src="world-map.png" alt="Mapa Mundial" class="world-map-img">
+
+            <!-- SVG overlay for network lines and dots -->
+            <svg class="world-map-svg" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg">
+                <!-- NETWORK LINES: Airline Route Style (Dense Connectivity) -->
+
+                <!-- === HUB: ESPAÑA (475, 140) === -->
+                <!-- Connecting to Europe/East -->
+                <line x1="500" y1="107" x2="475" y2="140" class="net-line" /> <!-- London -->
+                <line x1="506" y1="114" x2="475" y2="140" class="net-line" style="animation-delay:0.2s" />
+                <!-- Paris -->
+                <line x1="537" y1="104" x2="475" y2="140" class="net-line" style="animation-delay:0.4s" />
+                <!-- Berlin -->
+                <line x1="604" y1="95" x2="475" y2="140" class="net-line long" style="animation-delay:0.8s" />
+                <!-- Moscow -->
+                <line x1="586" y1="167" x2="475" y2="140" class="net-line" style="animation-delay:1.0s" />
+                <!-- Cairo -->
+                <line x1="653" y1="180" x2="475" y2="140" class="net-line long" style="animation-delay:1.2s" />
+                <!-- Dubai -->
+                <line x1="714" y1="170" x2="475" y2="140" class="net-line long" style="animation-delay:1.4s" />
+                <!-- New Delhi -->
+                <line x1="551" y1="344" x2="475" y2="140" class="net-line long" style="animation-delay:1.6s" />
+                <!-- Cape Town -->
+                <!-- Trans-Atlantic Spoke -->
+                <line x1="294" y1="137" x2="475" y2="140" class="net-line long" style="animation-delay:2.0s" />
+                <!-- NY -> Spain direct -->
+
+                <!-- === HUB: MEXICO (200, 200) === -->
+                <line x1="172" y1="155" x2="200" y2="200" class="net-line" style="animation-delay:0.1s" />
+                <!-- Los Angeles -->
+                <line x1="158" y1="113" x2="200" y2="200" class="net-line" style="animation-delay:0.3s" />
+                <!-- Vancouver -->
+                <line x1="277" y1="178" x2="200" y2="200" class="net-line" style="animation-delay:0.5s" />
+                <!-- Miami -->
+                <!-- Pacific Reach -->
+                <line x1="888" y1="151" x2="200" y2="200" class="net-line long" style="animation-delay:1.5s" />
+                <!-- Tokyo -->
+                <line x1="823" y1="139" x2="200" y2="200" class="net-line long" style="animation-delay:1.8s" />
+                <!-- Beijing -->
+
+                <!-- === HUB: COLOMBIA (270, 250) === -->
+                <line x1="277" y1="178" x2="270" y2="250" class="net-line" style="animation-delay:0.2s" />
+                <!-- Miami -->
+                <line x1="294" y1="137" x2="270" y2="250" class="net-line" style="animation-delay:0.5s" />
+                <!-- New York -->
+                <line x1="304" y1="343" x2="270" y2="250" class="net-line" style="animation-delay:0.8s" />
+                <!-- Santiago -->
+
+                <!-- === HUB: ARGENTINA (325, 360) === -->
+                <line x1="304" y1="343" x2="325" y2="360" class="net-line" style="animation-delay:0.3s" />
+                <!-- Santiago -->
+                <line x1="370" y1="315" x2="325" y2="360" class="net-line" style="animation-delay:0.6s" />
+                <!-- Sao Paulo -->
+                <line x1="920" y1="344" x2="325" y2="360" class="net-line long" style="animation-delay:1.5s" />
+                <!-- Sydney -->
+                <line x1="985" y1="352" x2="325" y2="360" class="net-line long" style="animation-delay:1.8s" />
+                <!-- Auckland -->
+                <line x1="551" y1="344" x2="325" y2="360" class="net-line long" style="animation-delay:2.1s" />
+                <!-- Cape Town -> Argentina direct -->
+
+                <!-- === FULL MESH FOUNDER CONNECTIONS (Red Airline Routes) === -->
+                <!-- Everyone connects to everyone for maximum synergy -->
+
+                <!-- Main Spine -->
+                <line x1="325" y1="360" x2="270" y2="250" class="hub-line" /> <!-- Arg -> Col -->
+                <line x1="270" y1="250" x2="200" y2="200" class="hub-line" /> <!-- Col -> Mex -->
+
+                <!-- Trans-Atlantic Crossings -->
+                <line x1="270" y1="250" x2="475" y2="140" class="hub-line" /> <!-- Col -> Spa -->
+                <line x1="200" y1="200" x2="475" y2="140" class="hub-line" /> <!-- Mex -> Spa -->
+                <line x1="325" y1="360" x2="475" y2="140" class="hub-line" /> <!-- Arg -> Spa (Direct) -->
+
+                <!-- Continental Crossings -->
+                <line x1="200" y1="200" x2="325" y2="360" class="hub-line" /> <!-- Mex -> Arg (Long haul) -->
+
+
+                <!-- WORLD CITY DOTS -->
+                <circle cx="500" cy="107" r="3" class="city-dot" /><!-- London -->
+                <circle cx="506" cy="114" r="3" class="city-dot" /><!-- Paris -->
+                <circle cx="537" cy="104" r="3" class="city-dot" /><!-- Berlin -->
+                <circle cx="604" cy="95" r="3" class="city-dot" /><!-- Moscow -->
+                <circle cx="586" cy="167" r="3" class="city-dot" /><!-- Cairo -->
+                <circle cx="653" cy="180" r="3" class="city-dot" /><!-- Dubai -->
+                <circle cx="551" cy="344" r="3" class="city-dot" /><!-- Cape Town -->
+                <circle cx="714" cy="170" r="3" class="city-dot" /><!-- New Delhi -->
+                <circle cx="823" cy="139" r="3" class="city-dot" /><!-- Beijing -->
+                <circle cx="888" cy="151" r="3" class="city-dot" /><!-- Tokyo -->
+                <circle cx="920" cy="344" r="3" class="city-dot" /><!-- Sydney -->
+                <circle cx="985" cy="352" r="3" class="city-dot" /><!-- Auckland -->
+                <circle cx="158" cy="113" r="3" class="city-dot" /><!-- Vancouver -->
+                <circle cx="172" cy="155" r="3" class="city-dot" /><!-- LA -->
+                <circle cx="294" cy="137" r="3" class="city-dot" /><!-- NY -->
+                <circle cx="277" cy="178" r="3" class="city-dot" /><!-- Miami -->
+                <circle cx="304" cy="343" r="3" class="city-dot" /><!-- Santiago -->
+                <circle cx="370" cy="315" r="3" class="city-dot" /><!-- Sao Paulo -->
+
+                <!-- MEXICO HUB DOT (SVG) -->
+                <circle cx="200" cy="200" r="7" class="hub-dot hub-mexico" />
+                <circle cx="200" cy="200" r="7" class="hub-pulse hub-mexico-pulse" />
+            </svg>
+
+            <!-- Founder Marker: Confederación Asperger España -->
+            <!-- Adjusted: 47.5%, 28.0% -->
+            <div class="map-marker founder-highlight" style="left: 47.5%; top: 28.0%;" data-founder="spain">
+                <div class="marker-pulse"></div>
+                <div class="marker-dot"></div>
+                <div class="marker-card">
+                    <img src="2.png" alt="Confederación Asperger España" class="marker-logo">
+                    <h4>Confederación Asperger España</h4>
+                    <p class="marker-location" data-i18n="locSpain">🇪🇸 España</p>
+                    <p class="marker-tagline" data-i18n="founderRole1">Trayectoria y Respaldo</p>
+                </div>
+            </div>
+
+            <!-- Founder Marker: Asperger para Asperger -->
+            <!-- Adjusted: 27.0%, 50.0% -->
+            <!-- PULSO ACELERADO: style="animation-duration: 1.2s" para reflejar velocidad ejecución -->
+            <div class="map-marker founder-highlight" style="left: 27.0%; top: 50.0%;" data-founder="colombia">
+                <div class="marker-pulse"
+                    style="animation-duration: 1.2s; border-color: #00ffbd; box-shadow: 0 0 10px #00ffbd;"></div>
+                <div class="marker-dot" style="background: #00ffbd;"></div>
+                <div class="marker-card">
+                    <img src="4.png" alt="Asperger para Asperger" class="marker-logo">
+                    <h4>Asperger para Asperger</h4>
+                    <p class="marker-location" data-i18n="locCol">🇨🇴 De Colombia al Mundo</p>
+                    <p class="marker-tagline" data-i18n="founderRole3" style="color: #00ffbd; font-weight: bold;">
+                        Arquitectura y Ejecución</p>
+                </div>
+            </div>
+
+            <!-- Founder Marker: Liga Asperger 7 -->
+            <!-- Adjusted: 32.5%, 72.0% -->
+            <div class="map-marker founder-highlight" style="left: 32.5%; top: 72.0%;" data-founder="argentina">
+                <div class="marker-pulse"></div>
+                <div class="marker-dot"></div>
+                <div class="marker-card">
+                    <img src="3.png" alt="Liga Asperger 7" class="marker-logo">
+                    <h4>Liga Asperger 7</h4>
+                    <p class="marker-location" data-i18n="locArg">🇦🇷 Argentina</p>
+                    <p class="marker-tagline" data-i18n="founderRole2">Impacto y Liderazgo</p>
+                </div>
+            </div>
+
+            <!-- Mexico Label (key hub, not founder) -->
+            <!-- Adjusted: 20.0%, 40.0% -->
+            <div class="map-marker hub-label" style="left: 20.0%; top: 40.0%;" data-founder="mexico">
+                <div class="marker-card">
+                    <h4 data-i18n="hubMex">🇲🇽 México</h4>
+                    <p class="marker-location" data-i18n="hubMexLabel">Hub Regional</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Fallback Cards -->
+        <div class="founders-mobile">
+            <div class="founder-mobile-card">
+                <img src="2.png" alt="Confederación Asperger España" class="mobile-logo">
+                <div>
+                    <h4>Confederación Asperger España</h4>
+                    <p>🇪🇸 España · <span data-i18n="founderRole1">La Experiencia</span></p>
+                </div>
+            </div>
+            <div class="founder-mobile-card">
+                <img src="4.png" alt="Asperger para Asperger" class="mobile-logo">
+                <div>
+                    <h4>Asperger para Asperger</h4>
+                    <p>🇨🇴 De Colombia al Mundo · <span data-i18n="founderRole3">El Innovador</span></p>
+                </div>
+            </div>
+            <div class="founder-mobile-card">
+                <img src="3.png" alt="Liga Asperger 7" class="mobile-logo">
+                <div>
+                    <h4>Liga Asperger 7</h4>
+                    <p>🇦🇷 Argentina · <span data-i18n="founderRole2">El Visionario</span></p>
+                </div>
+            </div>
+            <div class="founder-mobile-card">
+                <div class="mobile-flag">🇲🇽</div>
+                <div>
+                    <h4 data-i18n="hubMex">México</h4>
+                    <p data-i18n="hubMexLabel">Hub Regional</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ THE EQUATION OF CHANGE: PHILOSOPHY SECTION ═══ -->
+    <section class="philosophy-section">
+        <div class="content-wrapper">
+            <h2 class="section-title" data-i18n="philosophyTitle">La Ecuación del Cambio</h2>
+            <p class="section-subtitle" data-i18n="philosophySubtitle">Por separado somos islas. Juntos, un continente.
+            </p>
+
+            <div class="philosophy-grid">
+                <!-- Card 1: Structure (Spain) -->
+                <div class="philosophy-card card-blue">
+                    <div class="card-icon">
+                        <i data-lucide="shield"></i>
+                    </div>
+                    <h3 data-i18n="philCardTitle1">Estructura</h3>
+                    <p class="card-desc" data-i18n="philCardDesc1">Trayectoria y Respaldo Institucional.</p>
+                    <div class="card-reveal">
+                        <span class="plus">+</span>
+                        <h4 data-i18n="philCardRevTitle1">Legitimidad</h4>
+                        <p data-i18n="philCardRevDesc1">El mundo nos escucha.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Technology (Colombia/You) -->
+                <div class="philosophy-card card-green main-card"> <!-- Emphasized -->
+                    <div class="card-icon">
+                        <i data-lucide="cpu"></i>
+                    </div>
+                    <h3 data-i18n="philCardTitle2">Sistema</h3>
+                    <p class="card-desc" data-i18n="philCardDesc2">Tecnología y Ejecución Real.</p>
+                    <div class="card-reveal">
+                        <span class="plus">×</span> <!-- Multiplier effect -->
+                        <h4 data-i18n="philCardRevTitle2">Soluciones</h4>
+                        <p data-i18n="philCardRevDesc2">Las ideas se vuelven hechos.</p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Heart (Argentina) -->
+                <div class="philosophy-card card-red">
+                    <div class="card-icon">
+                        <i data-lucide="heart"></i>
+                    </div>
+                    <h3 data-i18n="philCardTitle3">Pasión</h3>
+                    <p class="card-desc" data-i18n="philCardDesc3">Comunidad y Sentido de Pertenencia.</p>
+                    <div class="card-reveal">
+                        <span class="plus">+</span>
+                        <h4 data-i18n="philCardRevTitle3">Movimiento</h4>
+                        <p data-i18n="philCardRevDesc3">Somos una fuerza imparable.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="philosophy-footer">
+                <p data-i18n="philFooter"><strong>LA RAM</strong>: Potenciando el talento neurodivergente global.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-merch">
+        <p>&copy; 2026 La RAM. <span data-i18n="rights">Todos los derechos reservados.</span></p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
